@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this research prototype, cite the software and describe your acquisition settings and validation."
+title: "LSCI Realtime: a causal CPU pipeline for speckle contrast imaging"
+type: software
+version: 0.1.0
+date-released: 2026-12-16
+authors:
+  - family-names: Urazova
+    given-names: Karina
+repository-code: "https://github.com/karinaurazova/lsci-realtime"
+url: "https://github.com/karinaurazova/lsci-realtime"
+license: MIT

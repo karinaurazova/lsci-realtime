@@ -1,0 +1,26 @@
+{
+  "source": "local TIFF",
+  "shape": [
+    2048,
+    2048
+  ],
+  "output_shape": [
+    512,
+    512
+  ],
+  "frames": 120,
+  "warmup": 20,
+  "threads": 2,
+  "preview": "as3",
+  "frame_budget_ms": 40.0,
+  "median_compute_ms": 19.705145998159423,
+  "P95_compute_ms": 29.543227111571465,
+  "P99_compute_ms": 42.443634261144354,
+  "over_budget_fraction": 0.016666666666666666,
+  "P95_read_to_rgb_ms": 33.57774545729626,
+  "python": "3.13.9",
+  "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "numpy": "2.5.1",
+  "opencv": "4.13.0",
+  "scope": "Includes spatial K, QC, current/preview indices and RGB. Excludes SDK, GUI, input-slot copy, recording and exposure."
+}

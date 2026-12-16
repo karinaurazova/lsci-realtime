@@ -1,0 +1,8 @@
+case,frames,input_shape,output_shape,all_native_K_centres,median_processing_ms,P95_processing_ms,P99_processing_ms,P95_read_to_RGB_ms,processing_over_40ms_fraction,source,measured_gate_P95_under40
+dense_numpy_area,120,2048x2048,512x512,True,41.055979003431275,57.19886431616032,81.29269150434995,61.17202886089216,0.6416666666666667,"historical TIFF, native pixels; no camera/GUI",False
+dense_fused_area,120,2048x2048,512x512,True,33.40679200482555,45.05662290757755,54.11457701644396,48.407945536018815,0.1,"historical TIFF, native pixels; no camera/GUI",False
+sparse_native_grid4,120,2048x2048,512x512,False,26.56760450918227,47.47644584422231,66.71633201010994,50.536197303154026,0.1166666666666666,"historical TIFF, native pixels; no camera/GUI",False
+dense_fused_full_valid_synthetic,120,2048x2048,512x512,True,28.71102050994523,65.25511043582809,79.49563023663359,,0.3583333333333333,synthetic compute-only; excludes QC and I/O,False
+streamed_dense_2threads,120,2048x2048,512x512,True,15.030646492959931,16.236924998520408,16.9949957614881,19.77853365970077,0.0,"historical TIFF, native pixels; no camera/GUI",True
+streamed_dense_4threads,120,2048x2048,512x512,True,13.898062505177222,15.654670499498025,20.886997221969075,19.3499604036333,0.0,"historical TIFF, native pixels; no camera/GUI",True
+streamed_dense_full_valid_synthetic,120,2048x2048,512x512,True,9.470749995671213,11.617575310810935,12.282501254521776,,0.0,synthetic compute-only; excludes QC and I/O,True

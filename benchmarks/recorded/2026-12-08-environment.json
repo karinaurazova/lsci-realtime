@@ -1,0 +1,10 @@
+{
+  "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "cpu_count": 6,
+  "opencv": "4.13.0",
+  "numpy": "2.5.1",
+  "numexpr": "2.14.1",
+  "opencv_threads": 4,
+  "numexpr_threads": 4,
+  "measurement": "Single run on this shared machine; warmup20, measured120 native frames per case. No camera adapter, GPU or GUI."
+}

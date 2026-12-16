@@ -1,0 +1,49 @@
+{
+  "colour_limits": [
+    0,
+    2000
+  ],
+  "units": "arbitrary units",
+  "palette": "OpenCV JET; black means invalid data",
+  "assets": [
+    {
+      "file": "reference-flow-index.png",
+      "recording": "123545",
+      "map_pixels_unchanged": true,
+      "source_sha256": "386f0d183b6288a3a62344a8f54882ec0c2a2e54e2e8d5102dec24ae3080b745",
+      "method": "Offline aligned temporal median21 of formed native-derived K7; index from aggregate K; not a streaming AS3 result."
+    },
+    {
+      "file": "low-signal-flow-index.png",
+      "recording": "123952",
+      "map_pixels_unchanged": true,
+      "source_sha256": "ba0ed1f6e8858c2e10b1bd9014ef01bc9b97ba085237f98522349dc73ddeabc2",
+      "method": "Offline aligned temporal median21 of formed native-derived K7; index from aggregate K; not a streaming AS3 result."
+    },
+    {
+      "file": "motion-stress-flow-index.png",
+      "recording": "130642",
+      "map_pixels_unchanged": true,
+      "source_sha256": "5e754a20ad884f3c26239b1b1e68da2dcb68466f7aca136ba6b014bf94e45081",
+      "method": "Offline aligned temporal median21 of formed native-derived K7; index from aggregate K; not a streaming AS3 result."
+    },
+    {
+      "files": [
+        "causal-preview-2s.mp4",
+        "causal-preview-2s.gif"
+      ],
+      "source_recording": "123545",
+      "start_s": 0.4,
+      "duration_s": 2.0,
+      "size": [
+        256,
+        256
+      ],
+      "mp4_frames": 50,
+      "mp4_fps": 25,
+      "gif_frames": 20,
+      "gif_fps": 10,
+      "method": "Causal AS3 replay of cached formed K maps. RAW K computation was offline. No camera-to-screen claim."
+    }
+  ]
+}

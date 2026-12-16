@@ -1,0 +1,7 @@
+recording,method,median_ROI_CV,median_pair_contrast,note
+123545,causal_AS3,0.05359195507264394,0.5384116700817229,"Fixed historical manual ROI candidates; descriptive, not independent vessel ground truth."
+123545,guarded_AS3,0.05359195507264394,0.5384116700817229,"Fixed historical manual ROI candidates; descriptive, not independent vessel ground truth."
+123545,instant,0.05690482846044584,0.5433836507686725,"Fixed historical manual ROI candidates; descriptive, not independent vessel ground truth."
+123952,causal_AS3,0.03245937812378438,0.4183314727630705,"Fixed historical manual ROI candidates; descriptive, not independent vessel ground truth."
+123952,guarded_AS3,0.03245937812378438,0.4183314727630705,"Fixed historical manual ROI candidates; descriptive, not independent vessel ground truth."
+123952,instant,0.03556101020184134,0.4196321700364027,"Fixed historical manual ROI candidates; descriptive, not independent vessel ground truth."
