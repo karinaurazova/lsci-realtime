@@ -29,11 +29,13 @@ def direct_reference(raw, factor, sensor_max=4095):
 
 @pytest.mark.parametrize("factor",[1,2,4])
 @pytest.mark.parametrize("threads",[1,2,4])
-def test_native_matches_direct_windows_and_thread_boundaries(library,factor,threads):
+@pytest.mark.parametrize("backend",['pooled','spawn'])
+def test_native_matches_direct_windows_and_thread_boundaries(library,factor,threads,backend):
     rng=np.random.default_rng(42)
     raw=rng.integers(1,4095,(48,64),dtype=np.uint16)
     raw[12:16,15:21]=4095;raw[30:33,22:29]=0;raw[22,33]=65535
-    out=SpatialContrast(raw.shape,factor=factor,threads=threads,library=library)(raw)
+    with SpatialContrast(raw.shape,factor=factor,threads=threads,library=library,backend=backend) as op:
+        out=op(raw)
     np.testing.assert_allclose(out,direct_reference(raw,factor),rtol=3e-7,atol=2e-8,equal_nan=True)
 
 
@@ -54,3 +56,13 @@ def test_small_contrast_precision_and_owned_output(library):
     with pytest.raises(ValueError):op(raw[:,::-1])
     with pytest.raises(ValueError):op(raw.astype(np.float32))
     with pytest.raises(ValueError):SpatialContrast(raw.shape,sensor_max=65535,library=library)
+
+
+def test_persistent_scratch_does_not_mix_frames_and_close_is_safe(library):
+    rng=np.random.default_rng(16)
+    sequence=[rng.integers(1,4095,(48,64),dtype=np.uint16) for _ in range(12)]
+    with SpatialContrast((48,64),library=library) as pooled, SpatialContrast((48,64),library=library,backend='spawn') as spawn:
+        for raw in sequence:
+            np.testing.assert_array_equal(pooled(raw),spawn(raw))
+    pooled.close()
+    with pytest.raises(RuntimeError):pooled(sequence[0])

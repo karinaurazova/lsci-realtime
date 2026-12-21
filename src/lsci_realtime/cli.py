@@ -37,7 +37,8 @@ def benchmark(args):
             rng = np.random.default_rng(20261216)
             synthetic = np.clip(rng.normal(1200,60,shape),1,4094).astype(np.uint16)
         cv2.setNumThreads(2)
-        pipeline = Pipeline(shape,Config(fps=args.fps,threads=args.threads,preview=args.preview))
+        pipeline = stack.enter_context(Pipeline(shape,Config(
+            fps=args.fps,threads=args.threads,preview=args.preview,native_backend=args.backend)))
         rows = []
         for i in range(args.warmup+args.frames):
             t0 = perf_counter()
@@ -51,7 +52,7 @@ def benchmark(args):
         times = np.array([r['compute_ms'] for r in rows])
         summary = dict(source="local TIFF" if tif else "synthetic compute-only input; not physiology",
                        shape=list(shape),output_shape=list(result.k_current.shape),frames=args.frames,
-                       warmup=args.warmup,threads=args.threads,preview=args.preview,
+                       warmup=args.warmup,threads=args.threads,preview=args.preview,native_backend=args.backend,
                        frame_budget_ms=1000/args.fps,median_compute_ms=float(np.median(times)),
                        P95_compute_ms=float(np.percentile(times,95)),P99_compute_ms=float(np.percentile(times,99)),
                        over_budget_fraction=float(np.mean(times>1000/args.fps)),
@@ -81,7 +82,8 @@ def main(argv=None):
         p.add_argument('--warmup',type=int,default=20 if name=='benchmark' else 3)
         p.add_argument('--fps',type=float,default=25.)
         p.add_argument('--threads',type=int,choices=[1,2,4],default=2)
-        p.add_argument('--preview',choices=['as3','instant'],default='as3')
+        p.add_argument('--preview',choices=['as3','instant','adaptive'],default='as3')
+        p.add_argument('--backend',choices=['pooled','spawn'],default='pooled')
         p.add_argument('--tiff',type=Path)
         p.add_argument('--start',type=int,default=0)
         p.add_argument('--output',type=Path,default=Path('outputs')/name)

@@ -1,0 +1,15 @@
+{
+  "processed": 292,
+  "delivered": 292,
+  "late_outputs": 0,
+  "stale_inputs": 0,
+  "overwritten_inputs": 8,
+  "source_frames": 300,
+  "target_fps": 25,
+  "host_receipt_budget_ms": 40,
+  "displayable_P99_host_age_ms": 17.055445718578994,
+  "displayable_max_host_age_ms": 18.65229196846485,
+  "all_displayable_within_host_budget": true,
+  "scheduled_source": "Paced TIFF file reader; host receipt is before owned-frame copy",
+  "scope": "Ages are ready-to-display, not actual screen presentation; excludes camera SDK/exposure. Rejected frames are explicitly counted."
+}
