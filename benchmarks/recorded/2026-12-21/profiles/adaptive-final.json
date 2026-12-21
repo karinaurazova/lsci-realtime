@@ -1,0 +1,100 @@
+{
+  "frames": 1200,
+  "warmup": 60,
+  "threads": 2,
+  "backend": "pooled",
+  "preview": "adaptive",
+  "competing_CPU_workers": 0,
+  "input_shape": [
+    2048,
+    2048
+  ],
+  "output_shape": [
+    512,
+    512
+  ],
+  "GC_enabled": true,
+  "P50_ms": 16.910895996261388,
+  "P95_ms": 18.468793426291086,
+  "P99_ms": 19.8206373071298,
+  "max_ms": 28.388625010848045,
+  "over40": 0,
+  "stage_P99_ms": {
+    "native_and_copy_ms": 9.59728671994526,
+    "thumbnail_ms": 0.9342446568189189,
+    "thumbnail_blur_ms": 0.08700127247720957,
+    "motion_ms": 1.094091612030752,
+    "temporal_ms": 6.701289112097584,
+    "indices_ms": 0.9926209424156694,
+    "colour_ms": 1.2974286981625482,
+    "gc_ms": 0.0
+  },
+  "slowest": [
+    {
+      "frame": 475,
+      "read_ms": 3.2399999909102917,
+      "compute_ms": 28.388625010848045,
+      "read_to_rgb_ms": 31.628625001758337,
+      "native_and_copy_ms": 14.557541988324374,
+      "thumbnail_ms": 1.453917007893324,
+      "thumbnail_blur_ms": 0.11191697558388114,
+      "motion_ms": 1.0154589544981718,
+      "temporal_ms": 8.286249998491257,
+      "indices_ms": 0.7300829165615141,
+      "colour_ms": 1.270833017770201
+    },
+    {
+      "frame": 476,
+      "read_ms": 3.1814579851925373,
+      "compute_ms": 25.298167020082474,
+      "read_to_rgb_ms": 28.47962500527501,
+      "native_and_copy_ms": 13.52104195393622,
+      "thumbnail_ms": 1.0378749575465918,
+      "thumbnail_blur_ms": 0.10283297160640359,
+      "motion_ms": 1.4431249583140016,
+      "temporal_ms": 6.963833002373576,
+      "indices_ms": 0.6912089884281158,
+      "colour_ms": 0.9054170222952962
+    },
+    {
+      "frame": 474,
+      "read_ms": 2.8438339941203594,
+      "compute_ms": 22.304791025817394,
+      "read_to_rgb_ms": 25.148625019937754,
+      "native_and_copy_ms": 7.747832976747304,
+      "thumbnail_ms": 0.9127499652095139,
+      "thumbnail_blur_ms": 0.063000014051795,
+      "motion_ms": 0.9153329883702099,
+      "temporal_ms": 9.374292043503374,
+      "indices_ms": 0.7783750770613551,
+      "colour_ms": 2.3446670384146273
+    },
+    {
+      "frame": 829,
+      "read_ms": 3.006207989528775,
+      "compute_ms": 21.75237500341609,
+      "read_to_rgb_ms": 24.758582992944866,
+      "native_and_copy_ms": 11.200666020158678,
+      "thumbnail_ms": 0.970416993368417,
+      "thumbnail_blur_ms": 0.07195904618129134,
+      "motion_ms": 0.8934159995988011,
+      "temporal_ms": 6.725249986629933,
+      "indices_ms": 0.6241259397938848,
+      "colour_ms": 0.8427909924648702
+    },
+    {
+      "frame": 766,
+      "read_ms": 2.9597089742310345,
+      "compute_ms": 21.36900002369657,
+      "read_to_rgb_ms": 24.328708997927606,
+      "native_and_copy_ms": 9.832416952122003,
+      "thumbnail_ms": 0.9037909912876785,
+      "thumbnail_blur_ms": 0.07137499051168561,
+      "motion_ms": 0.8908750023692846,
+      "temporal_ms": 7.63083400670439,
+      "indices_ms": 0.5647080251947045,
+      "colour_ms": 0.9224590030498803
+    }
+  ],
+  "scope": "Chronological historical native TIFF; includes stage wrappers; excludes camera/GUI/input-slot copy"
+}

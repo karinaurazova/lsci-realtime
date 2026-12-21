@@ -4,6 +4,7 @@ from __future__ import annotations
 from collections import deque
 from dataclasses import dataclass
 from threading import Lock
+from time import perf_counter
 
 import numpy as np
 
@@ -13,6 +14,7 @@ class Frame:
     raw: np.ndarray
     timestamp: float
     frame_id: int
+    host_received_at: float | None = None
 
 
 class LatestFrameSlot:
@@ -21,10 +23,11 @@ class LatestFrameSlot:
     Camera buffers are copied at publication. The camera SDK's own queues still
     need configuration and independent overflow monitoring.
     """
-    def __init__(self):
+    def __init__(self, *, clock=perf_counter):
         self._lock = Lock()
         self._pending: Frame | None = None
         self._overwritten = 0
+        self._clock=clock
 
     @property
     def overwritten(self) -> int:
@@ -39,7 +42,8 @@ class LatestFrameSlot:
     def publish(self, raw: np.ndarray, timestamp: float, frame_id: int) -> None:
         if not np.isfinite(timestamp):
             raise ValueError("Timestamp must be finite.")
-        owned = Frame(np.array(raw, copy=True, order="C"), float(timestamp), int(frame_id))
+        received=self._clock()
+        owned = Frame(np.array(raw, copy=True, order="C"), float(timestamp), int(frame_id),received)
         with self._lock:
             if self._pending is not None:
                 self._overwritten += 1

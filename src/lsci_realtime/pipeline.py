@@ -9,6 +9,7 @@ import numpy as np
 from .native import SpatialContrast
 from .stream import CausalMedian3, FilterResult
 from .visualization import flow_index, rainbow
+from .experimental import ChangeAwareEMA
 
 
 @dataclass(frozen=True)
@@ -23,6 +24,7 @@ class Config:
     motion_threshold_px: float = 4.
     phase_response_min: float = .5
     brightness_change_fraction: float = .05
+    native_backend: str = 'pooled'
 
 
 @dataclass(frozen=True)
@@ -57,23 +59,25 @@ class Pipeline:
     """
     def __init__(self, shape: tuple[int, int], config: Config | None = None, *, library=None):
         self.config = c = config or Config()
-        if c.preview not in ("as3", "instant"):
-            raise ValueError("preview must be 'as3' or 'instant'.")
+        if c.preview not in ("as3", "instant", "adaptive"):
+            raise ValueError("preview must be 'as3', 'instant' or experimental 'adaptive'.")
         if (not np.isfinite(c.colour_upper) or c.colour_upper <= 0
                 or not np.isfinite(c.motion_threshold_px) or c.motion_threshold_px < 0
                 or not 0 <= c.phase_response_min <= 1
                 or not np.isfinite(c.brightness_change_fraction) or c.brightness_change_fraction < 0):
             raise ValueError("Invalid colour or QC settings.")
         self.spatial = SpatialContrast(shape, factor=c.factor, threads=c.threads,
-                                       mean_floor=c.mean_floor, sensor_max=c.sensor_max, library=library)
-        self.filter = CausalMedian3(c.fps)
+                                       mean_floor=c.mean_floor, sensor_max=c.sensor_max, library=library,
+                                       backend=c.native_backend)
+        self.filter = ChangeAwareEMA(c.fps) if c.preview=='adaptive' else CausalMedian3(c.fps)
         self._timestamp = None
         self._frame_id = None
         self._thumbnail = None
         self._brightness = None
         self._hann = cv2.createHanningWindow((256,256), cv2.CV_32F)
 
-    def process(self, raw: np.ndarray, timestamp: float, frame_id: int | None = None) -> Result:
+    def process(self, raw: np.ndarray, timestamp: float, frame_id: int | None = None,
+                *, reset_preview_reason: str = '') -> Result:
         ts = float(timestamp)
         if not np.isfinite(ts) or (self._timestamp is not None and ts <= self._timestamp):
             raise ValueError("Finite, strictly increasing timestamps required.")
@@ -84,7 +88,7 @@ class Pipeline:
         thumb = cv2.GaussianBlur(cv2.resize(raw,(256,256),interpolation=cv2.INTER_AREA).astype(np.float32), (0,0), 1.)
         brightness = float(thumb.mean())
         motion, response = 0., 1.
-        flags = []
+        flags = [reset_preview_reason] if reset_preview_reason else []
         if self._thumbnail is not None:
             # Copies protect retained state from OpenCV's window multiplication.
             delta, response = cv2.phaseCorrelate(self._thumbnail.copy(), thumb.copy(), self._hann)
@@ -100,7 +104,7 @@ class Pipeline:
             flags.append("frame_id_gap")
         if not np.isfinite(k).any():
             flags.append("no_valid_K")
-        filtered = (self.filter.push(k, ts, ";".join(flags)) if self.config.preview == 'as3'
+        filtered = (self.filter.push(k, ts, ";".join(flags)) if self.config.preview != 'instant'
                     else FilterResult(k.copy(),1,0.,';'.join(flags)))
         preview = filtered.k
         current_index, preview_index = flow_index(k), flow_index(preview)
@@ -111,3 +115,10 @@ class Pipeline:
         self._timestamp, self._frame_id = ts, frame_id
         self._thumbnail, self._brightness = thumb, brightness
         return result
+
+    def close(self):
+        self.spatial.close()
+
+    def __enter__(self):return self
+
+    def __exit__(self,*exc):self.close()
