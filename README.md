@@ -14,6 +14,14 @@ An opt-in adaptive preview is evaluated separately. The
 [2026-12-21 experiment report](docs/EXPERIMENTS_2026-12-21.md) includes matched
 timing, contention trials, lost-frame counters and negative results.
 
+**New ROI research:** anatomical tracking on a separate intensity image,
+coordinate sampling of already formed K, and fractional-memory versus EMA
+comparison at matched residual noise. See the [2026-12-24 research report](docs/MOTION_MEMORY_2026-12-24.md),
+[API example](examples/tracked_roi.py) and standalone
+[procedural-anatomy validator](tools/validate_motion_memory.py). This opt-in
+module does not change the default preview. Small-vessel improvement in the
+recordings and hard real-time performance remain unconfirmed.
+
 **Status:** an experimental compute prototype. File replay and numerical checks
 have been performed. A live camera SDK, display-latency measurement, validated
 artifact compensation, and physiological calibration remain future work.
@@ -170,8 +178,10 @@ brightness change above 5%. Frame-ID and timestamp gaps are also recorded.
 These flags are not validated clinical rejection criteria. Resetting history
 prevents stale-frame mixing; it does not remove motion blur, deformation,
 illumination effects, static scattering or noise bias from the current K map.
-Low-texture images can also make motion estimation unreliable. Full artifact
-compensation is a planned, separately validated stage.
+Low-texture images can also make motion estimation unreliable. The opt-in
+[ROI research module](docs/MOTION_MEMORY_2026-12-24.md) evaluates geometric
+coordinate compensation separately. Physical artifact compensation remains
+a planned, separately validated stage.
 
 `LatestFrameSlot` owns at most one waiting frame and counts overwritten inputs.
 This bounds the application's backlog, while SDK queues still require their

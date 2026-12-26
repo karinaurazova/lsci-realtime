@@ -1,0 +1,17 @@
+{
+  "source_native_frames": 488,
+  "source_ROI_candidates": 12,
+  "new_tracking_and_post_tracking_match_tests": 6,
+  "inherited_detector_matching_math_tests": 12,
+  "matched_post_tracking_conditions": 4,
+  "max_post_tracking_variance_ratio_error": 0.038311331218805034,
+  "controlled_tracking_coverage": 1.0,
+  "controlled_tracking_median_error": 0.0398125231956928,
+  "controlled_tracking_P95_error": 0.08328156757730226,
+  "bounded_latency_samples": 480,
+  "bounded_over40": 1,
+  "actual_source_position_ground_truth": false,
+  "physical_motion_artifact_corrected": false,
+  "experiment_date": "2026-12-24",
+  "note": "Archived experiment checks; not a current CI certificate or a physiological validation"
+}
