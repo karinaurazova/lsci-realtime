@@ -1,5 +1,13 @@
 # Demonstration assets
 
+`motion-memory-2026-12-24.png` is an aggregate-only research chart, not a
+perfusion map or an anatomical image. It is generated from the archived
+2026-12-24 CSV tables by `tools/plot_motion_memory.py`. It includes controlled
+model results, real tracking coverage and preloaded processing times; read
+[the report](../MOTION_MEMORY_2026-12-24.md) for conditional samples, negative
+small-vessel results and deadline misses. No source pixels were used in this
+chart, and no new recording excerpts were added with this experiment.
+
 The three maps use the same fixed numerical colour scale. Their source is an
 offline registered temporal median of 21 previously formed native-derived K7
 maps. Colour represents an uncalibrated flow-related index, not measured speed.

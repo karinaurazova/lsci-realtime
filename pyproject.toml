@@ -16,7 +16,7 @@ dependencies = ["numpy>=1.26,<3", "opencv-python-headless>=4.8,<5"]
 tiff = ["tifffile>=2024.1.1"]
 dev = ["pytest>=8", "build>=1.2"]
 media = ["Pillow>=10", "matplotlib>=3.8", "imageio-ffmpeg>=0.5"]
-research = ["h5py>=3.10", "pandas>=2.1", "matplotlib>=3.8"]
+research = ["h5py>=3.10", "pandas>=2.1", "matplotlib>=3.8", "scipy>=1.11,<2"]
 
 [project.scripts]
 lsci-realtime = "lsci_realtime.cli:main"

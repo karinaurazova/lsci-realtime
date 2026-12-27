@@ -1,0 +1,2 @@
+target_fpr,threshold,ema_tau_s,conditional_iid_calibration_ratio,interpretation
+0.01,4.335903701724799,0.0904491542743259,1.0000271825804246,Matched under IID calibration only; actual source-noise equality is unknown

@@ -2,6 +2,9 @@
 
 This repository contains source code, small aggregate benchmark tables,
 processed image illustrations and one two-second preview in two formats.
+Research updates may add aggregate plots and procedural synthetic validation
+tables. These must be distinguished from actual source-recording results;
+source tracking coverage is not vessel ground truth.
 
 Do not commit acquisition stacks, raw frames, HDF5 caches, full recordings,
 patient-level metadata, private file paths, compiled libraries or credentials.

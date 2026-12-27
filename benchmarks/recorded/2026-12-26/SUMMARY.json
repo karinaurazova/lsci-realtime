@@ -1,0 +1,26 @@
+{
+  "reference": "Procedural anatomy; no clinical pixels or private files",
+  "quick": false,
+  "scope": "Image-coordinate model, not optical speckle or exposure physics",
+  "calibration_K_paths": 64,
+  "validation_K_paths": 48,
+  "event_K_paths": 24,
+  "anatomical_path_counts": [
+    8,
+    12,
+    12
+  ],
+  "anatomical_paths_repeated_across_K_paths": true,
+  "post_tracking_variance_ratios": [
+    1.011450190570453,
+    1.0055282618898047,
+    1.0376730939787977,
+    1.0327456345754478
+  ],
+  "all_tracked_noise_matches_within_5_percent": true,
+  "controlled_tracking_coverage": 1.0,
+  "controlled_tracking_P95_error": 0.05969355499014683,
+  "python": "3.13.9",
+  "numpy": "2.5.1",
+  "opencv": "4.13.0"
+}

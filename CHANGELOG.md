@@ -2,6 +2,12 @@
 
 ## Unreleased — 0.2.0a1
 
+- Add opt-in anatomical ROI tracking, explicit model-only transport flags and
+  valid-contributor K sampling; the default pipeline is unchanged.
+- Add local sector-supported change detection, short fractional memory and
+  EMA calibration on post-tracking residual noise with shared gates.
+- Add standalone procedural-anatomy validation, research tests, aggregate
+  evidence and negative real small-vessel results from the 2026-12-24 experiment.
 - Cache RGB lookup channels and use OpenCV masking with pixel-exact parity.
 - Add persistent native workers, reusable workspaces and explicit shutdown.
 - Add a host-receipt deadline runner with stale/late/overwrite accounting.
