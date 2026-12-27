@@ -10,6 +10,7 @@ import subprocess
 import sys
 from pathlib import Path
 from threading import Lock
+import weakref
 
 import numpy as np
 
@@ -53,7 +54,7 @@ class SpatialContrast:
     """
     def __init__(self, shape: tuple[int, int], *, factor: int = 4, threads: int = 2,
                  mean_floor: float = 150., sensor_max: int = 4095,
-                 library: str | Path | None = None):
+                 library: str | Path | None = None, backend: str = 'pooled'):
         if (len(shape) != 2 or any(isinstance(x, bool) or not isinstance(x, (int, np.integer)) for x in shape)
                 or min(shape) < 8 or factor not in (1, 2, 4) or threads not in (1, 2, 4)
                 or any(x % factor for x in shape)):
@@ -62,25 +63,56 @@ class SpatialContrast:
             raise ValueError("sensor_max must be an integer in 2..4095 (12-bit operator).")
         if not np.isfinite(mean_floor) or not 0 <= mean_floor < sensor_max:
             raise ValueError("mean_floor must be finite and in [0, sensor_max).")
+        if backend not in ('pooled','spawn'):
+            raise ValueError("backend must be 'pooled' or 'spawn'.")
         self.shape = tuple(int(x) for x in shape)
         self.factor, self.threads = factor, threads
         self.mean_floor, self.sensor_max = float(mean_floor), sensor_max
         self.output = np.empty(tuple(x // factor for x in self.shape), dtype=np.float32)
         self.lock = Lock()
+        self.backend=backend
+        self._closed=False
         path = library or os.environ.get("LSCI_NATIVE_LIBRARY") or build_native()
         self.library = ctypes.CDLL(str(path))
         self.fn = self.library.lsci_compute
         self.fn.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_int, ctypes.c_int,
                             ctypes.c_int, ctypes.c_double, ctypes.c_int, ctypes.c_void_p]
         self.fn.restype = ctypes.c_int
+        self._context=None
+        if backend=='pooled':
+            create=self.library.lsci_create
+            create.argtypes=[ctypes.c_int]*4+[ctypes.c_double,ctypes.c_int]
+            create.restype=ctypes.c_void_p
+            self._context=create(*self.shape,self.factor,self.sensor_max,self.mean_floor,self.threads)
+            if not self._context:
+                raise RuntimeError('Could not allocate the native worker context.')
+            destroy=self.library.lsci_destroy
+            destroy.argtypes=[ctypes.c_void_p];destroy.restype=None
+            self._finalizer=weakref.finalize(self,destroy,self._context)
+            self._process=self.library.lsci_process
+            self._process.argtypes=[ctypes.c_void_p]*3;self._process.restype=ctypes.c_int
 
     def __call__(self, raw: np.ndarray, *, copy: bool = True) -> np.ndarray:
         if (not isinstance(raw, np.ndarray) or raw.shape != self.shape
                 or raw.dtype != np.uint16 or not raw.flags.c_contiguous):
             raise ValueError("Expected a C-contiguous native uint16 frame of the configured shape.")
         with self.lock:
-            status = self.fn(raw.ctypes.data, *self.shape, self.factor, self.sensor_max,
-                             self.mean_floor, self.threads, self.output.ctypes.data)
+            if self._closed:
+                raise RuntimeError('SpatialContrast has been closed.')
+            status = (self._process(self._context,raw.ctypes.data,self.output.ctypes.data)
+                      if self.backend=='pooled' else self.fn(raw.ctypes.data,*self.shape,self.factor,
+                          self.sensor_max,self.mean_floor,self.threads,self.output.ctypes.data))
             if status:
                 raise RuntimeError(f"Native spatial computation failed (status {status}).")
             return self.output.copy() if copy else self.output
+
+    def close(self):
+        """Release persistent workers after the last in-flight call finishes."""
+        with self.lock:
+            if not self._closed:
+                if self._context:self._finalizer()
+                self._closed=True
+
+    def __enter__(self):return self
+
+    def __exit__(self,*exc):self.close()

@@ -8,6 +8,12 @@ seven-row ring of running moments. It immediately aggregates the **formed K
 values**, producing a 512 × 512 map without resizing or denoising the RAW speckle
 image. An optional causal median of three K maps stabilizes the preview.
 
+**Development candidate (0.2.0a1):** persistent workers, reusable scratch memory,
+pixel-exact cached colour lookup and an explicit host-age deadline policy.
+An opt-in adaptive preview is evaluated separately. The
+[2026-12-21 experiment report](docs/EXPERIMENTS_2026-12-21.md) includes matched
+timing, contention trials, lost-frame counters and negative results.
+
 **Status:** an experimental compute prototype. File replay and numerical checks
 have been performed. A live camera SDK, display-latency measurement, validated
 artifact compensation, and physiological calibration remain future work.
@@ -60,7 +66,7 @@ flowchart LR
     A[Native uint16 RAW] --> B[Masked spatial K7]
     B --> C[Area mean of formed K]
     C --> D[Current K and index]
-    C --> E[Optional causal median3]
+    C --> E[AS3 or experimental adaptive preview]
     E --> F[Preview index and fixed colour scale]
     A --> Q[Motion and brightness proxies]
     Q -->|warning: reset history| E
@@ -173,6 +179,31 @@ own configuration. A production adapter must preserve hardware frame IDs,
 record actual exposure/gain, report dropped frames, and synchronize clocks.
 Disk writing and the GUI should use independent bounded workers. Old queued
 frames must not accumulate silently behind a responsive display.
+
+`RealtimeRunner` measures host receipt before buffer copying, skips an already
+stale waiting frame, and marks a late numerical result `displayable=False`.
+It retains that result for analysis and counts stale, late and overwritten
+frames. The GUI must honour the flag; this does not prevent OS scheduling
+stalls or guarantee 25 accepted frames/s. Camera/SDK and actual presentation
+remain outside this time boundary. See the adapter example.
+
+Native workers now persist for the lifetime of `SpatialContrast`/`Pipeline`;
+use `close()` or a context manager at shutdown. `native_backend='spawn'` remains
+available for comparison. Numerical K and exact RGB parity are tested.
+
+## Experimental change-aware preview
+
+```python
+processor = Pipeline((2048, 2048), Config(preview="adaptive"))
+```
+
+This mode uses robust temporal residuals in log-K and a 3 × 3 spatial-support
+gate. `processor.filter.diagnostics()` exposes owned residual-scale and change
+maps; these are not calibrated uncertainty/confidence maps. Current analytical
+K remains separate. Controlled tests preserve strong supported one-frame
+changes, but weak/isolated changes can still be suppressed. The real replay did
+not improve ROI CV over AS3, so AS3 remains the default. Physiological accuracy
+and scientific novelty are not established by these tests.
 
 ## Measured performance
 

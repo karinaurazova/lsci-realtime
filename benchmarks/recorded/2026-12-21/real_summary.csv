@@ -1,0 +1,7 @@
+recording,method,median_ROI_CV,median_pair_contrast,mean_K,frames,scope
+123545,instant,0.05690482846044584,0.5433836507686725,0.042200643393314544,120,Fixed ROI candidates; no independent physiological ground truth
+123545,as3,0.05359195507264394,0.5384116700817229,0.041759280283521445,120,Fixed ROI candidates; no independent physiological ground truth
+123545,adaptive,0.05629009350602958,0.5429997329756634,0.04215447165123704,120,Fixed ROI candidates; no independent physiological ground truth
+123952,instant,0.03556101020184134,0.4196321700364027,0.03960792284787578,68,Fixed ROI candidates; no independent physiological ground truth
+123952,as3,0.03245937812378438,0.4183314727630705,0.039303032138074435,68,Fixed ROI candidates; no independent physiological ground truth
+123952,adaptive,0.035548452250325054,0.41921639435948155,0.03959408433487018,68,Fixed ROI candidates; no independent physiological ground truth

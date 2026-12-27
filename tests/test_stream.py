@@ -45,3 +45,15 @@ def test_proxy_and_fixed_rgb_lookup():
     rgb=rainbow(index)
     assert rgb.dtype==np.uint8 and rgb.shape==(1,4,3)
     assert not rgb[0,2:].any()
+
+
+def test_cached_palette_preserves_exact_display_colours():
+    import cv2
+    rng=np.random.default_rng(23)
+    a=rng.uniform(-100,3000,(128,256)).astype(np.float32)
+    a[0,:3]=[np.nan,np.inf,-np.inf]
+    valid=np.isfinite(a)&(a>=0)
+    gray=np.rint(255*np.where(valid,np.clip(a/2000.,0.,1.),0.)).astype(np.uint8)
+    legacy=cv2.cvtColor(cv2.applyColorMap(gray,cv2.COLORMAP_JET),cv2.COLOR_BGR2RGB)
+    legacy[~valid]=0
+    np.testing.assert_array_equal(rainbow(a),legacy)

@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — 0.2.0a1
+
+- Cache RGB lookup channels and use OpenCV masking with pixel-exact parity.
+- Add persistent native workers, reusable workspaces and explicit shutdown.
+- Add a host-receipt deadline runner with stale/late/overwrite accounting.
+- Add an opt-in change-aware preview with residual-scale/change diagnostics.
+- Add matched profiles, contention trials, paced replay and K-domain tests.
+- Retain AS3 as the default; current numerical K is unchanged.
+
 ## 0.1.0 — 2026-12-16
 
 - Package the dense native 7 × 7 running-moment CPU operator.
