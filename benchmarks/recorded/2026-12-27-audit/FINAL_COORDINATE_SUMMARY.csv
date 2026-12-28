@@ -1,0 +1,9 @@
+scene,forced_global,mode,frames,coverage,strict_coverage,median_error,P95_error,wrong_accepted_fraction,wrong_per_visible_frame,occluded_accepted,occluded_frames
+independent_patch,False,baseline,285,1.0,1.0,0.05752023618883348,0.2964025643252382,0.0,0.0,0,0
+independent_patch,False,wide_context,285,1.0,1.0,0.06075153897259412,0.2728287091808841,0.0,0.0,0,0
+occlusion,False,baseline,225,1.0,1.0,0.057424278329357155,0.26509774974530026,0.0,0.0,0,60
+occlusion,False,wide_context,225,1.0,1.0,0.035268913859592334,0.2311926988278807,0.0,0.0,0,60
+rotation,False,baseline,285,1.0,1.0,0.1376584548194129,0.3050165805445015,0.0,0.0,0,0
+rotation,False,wide_context,285,1.0,1.0,0.1639338503341731,0.5428964262497514,0.0,0.0,0,0
+translation,False,baseline,285,1.0,1.0,0.05991957318641876,0.26963311608514645,0.0,0.0,0,0
+translation,False,wide_context,285,1.0,1.0,0.036068286307601,0.23646030673638815,0.0,0.0,0,0

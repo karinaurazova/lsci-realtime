@@ -31,9 +31,11 @@ def anatomy(raw,mode='lowpass'):
 
 def _match(image,template,prediction,search):
     radius=template.shape[0]//2;half=radius+search
+    if not np.isfinite(prediction).all():return None
     x,y=np.rint(prediction).astype(int)
-    if x-half<0 or y-half<0 or x+half>=image.shape[1] or y+half>=image.shape[0]:return None
-    crop=image[y-half:y+half+1,x-half:x+half+1]
+    x0=max(0,x-half);y0=max(0,y-half);x1=min(image.shape[1],x+half+1);y1=min(image.shape[0],y+half+1)
+    crop=image[y0:y1,x0:x1]
+    if crop.shape[0]<template.shape[0] or crop.shape[1]<template.shape[1]:return None
     score=cv2.matchTemplate(crop,template,cv2.TM_CCOEFF_NORMED)
     _,best,_,loc=cv2.minMaxLoc(score);bx,by=loc
     dx=dy=0.
@@ -45,8 +47,9 @@ def _match(image,template,prediction,search):
         if den<0:dy=float(np.clip(.5*(z[0]-z[2])/den,-.75,.75))
     other=score.copy();other[max(0,by-2):by+3,max(0,bx-2):bx+3]=-1
     gap=float(best-np.max(other))
-    center=np.array([x-search+bx+dx,y-search+by+dy])
-    edge=bx in [0,score.shape[1]-1] or by in [0,score.shape[0]-1]
+    center=np.array([x0+radius+bx+dx,y0+radius+by+dy])
+    edge=((bx==0 and x0>0) or (bx==score.shape[1]-1 and x1<image.shape[1])
+          or (by==0 and y0>0) or (by==score.shape[0]-1 and y1<image.shape[0]))
     return center,float(best),gap,edge
 
 
@@ -147,13 +150,15 @@ class HybridTracker:
         try:
             cc,forward=cv2.findTransformECC(self.reference,small,self.matrix.copy(),cv2.MOTION_EUCLIDEAN,criteria,self.mask,5)
             bc,back=cv2.findTransformECC(small,self.reference,cv2.invertAffineTransform(forward),cv2.MOTION_EUCLIDEAN,criteria,self.mask,5)
-            projected=self.centers*scale@forward[:,:2].T+forward[:,2]
+            small_centers=self.centers*scale+(scale-1)/2
+            projected=small_centers@forward[:,:2].T+forward[:,2]
             returned=projected@back[:,:2].T+back[:,2]
-            error=np.max(np.linalg.norm(returned-self.centers*scale,axis=1))/scale
+            error=np.max(np.linalg.norm(returned-small_centers,axis=1))/scale
             rotation=abs(np.degrees(np.arctan2(forward[1,0],forward[0,0])))
             global_ok=bool(cc>=.90 and bc>=.90 and error<=.75 and rotation<=3.)
         except cv2.error:pass
-        matrix=forward.copy();matrix[:,2]/=scale
+        matrix=forward.copy();offset=np.full(2,(scale-1)/2)
+        matrix[:,2]=(forward[:,:2]@offset+forward[:,2]-offset)/scale
         out=local.centers.copy();valid=local.valid.copy();model_only=np.zeros(len(out),bool)
         if global_ok:
             self.matrix=forward.copy()
@@ -191,7 +196,7 @@ def sample_k(k,centers,rotation=None):
     numerator=cv2.remap(np.where(finite,k,0.),xy[:,:,0],xy[:,:,1],cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT)
     weight=cv2.remap(finite.astype(np.float32),xy[:,:,0],xy[:,:,1],cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT)
     values=np.full_like(numerator,np.nan)
-    np.divide(numerator,weight,out=values,where=ok&(weight>=.999))
+    np.divide(numerator,weight,out=values,where=ok&(weight==1.))
     def mean(mask):
         a=values[:,mask.ravel()];good=np.isfinite(a)
         n=good.sum(axis=1);v=np.where(good,a,0.).sum(axis=1,dtype=np.float64)/np.maximum(n,1)

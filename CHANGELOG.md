@@ -2,6 +2,12 @@
 
 ## Unreleased — 0.2.0a1
 
+- Keep visible local templates trackable when only the search window crosses
+  an image border; do not silently downgrade them to model-only transport.
+- Reject every nonzero invalid bilinear K contributor, including weight1/1024.
+- Preserve resize pixel-center coordinates when lifting global Euclidean maps.
+- Correct source weak-event attribution: the reported4/15 candidate windows
+  were already positive in baseline, so they are not new event detections.
 - Add opt-in anatomical ROI tracking, explicit model-only transport flags and
   valid-contributor K sampling; the default pipeline is unchanged.
 - Add local sector-supported change detection, short fractional memory and

@@ -134,9 +134,13 @@ to hold in tissue.
 Known 3% changes were added to local measurements **after sampling**, identically
 in both arms. These probe sensitivity against the measured background; they do
 not independently validate geometric placement of a physiological event.
-In 123545 V1, there were 4/15 timely candidates after tracking versus 0/15 fixed
-(five positions for each duration 1/2/3). The other eligible V1 recording and
-stress-recording V2 did not yield detections. In the first two V2 regions,
+The audit found that all 4/15 tracked candidate windows in 123545 V1 were
+already positive in the unchanged baseline (five positions for each duration
+1/2/3). There were **0/15 new candidates attributable to the added event**;
+the 4/15 count must not be interpreted as improved weak-event detection.
+The other eligible V1 recording and stress-recording V2 also yielded no new
+candidates. See [the audit and correction](TRACKING_AUDIT_2026-12-27.md).
+In the first two V2 regions,
 uninterrupted accepted histories were insufficient for this event test.
 Thus **reliable small-vessel improvement remains unconfirmed**.
 
