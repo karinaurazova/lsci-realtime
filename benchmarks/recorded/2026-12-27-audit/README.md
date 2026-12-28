@@ -11,6 +11,12 @@ See [the audit](../../../docs/TRACKING_AUDIT_2026-12-27.md) for interpretation.
   `candidate` uses full global context and checked local reseeding,
   `wide_context` also uses a65x65 local template. Neither prototype is enabled
   in the package. `forced_global=True` deliberately rejects all local matches.
+- `FINAL_COORDINATE_SUMMARY.csv`: frozen baseline/wider-template comparison
+  with new motion/noise seeds on the same three references; automatic mode.
+- `SOURCE_COVERAGE_COMPARISON.csv`: numeric local/model acceptance fractions,
+  not independently verified vessel positions.
+- `WIDE_SOURCE_EVENT_SUMMARY.csv`: strict-local prototype, all scheduled cases
+  and available histories; baseline candidates distinguished from new ones.
 
 Coordinate errors use the stored512 grid. Wrong means error>0.75 pixels.
 `wrong_accepted_fraction` is conditional on visible accepted observations;

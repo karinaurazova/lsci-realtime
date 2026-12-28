@@ -54,6 +54,15 @@ must remain explicitly labelled; the example already excludes it by default.
 More numerical local acceptance in source videos does not establish correct
 vessel identity without independent annotations.
 
+The larger-template prototype passed local numerical checks in100% of V2 frames
+in all three recordings, versus0.8%,80.9%,100% in the old bounded tracker.
+That is acceptance, not independent anatomical accuracy. On a final frozen
+automatic-tracking check with new motion/noise seeds, all visible positions were
+accepted and no error exceeded0.75 pixels, but rotation P95 worsened from0.305
+to0.543 pixels. The same three source references were reused; they are not new
+tissues. Source3% probes still produced no new V2 candidates. These negative
+results prevent claiming improved small-vessel perfusion sensitivity.
+
 ## Correct interpretation of added weak events
 
 For source123545 V1: baseline4/15, changed4/15, **new0/15**. The earlier wording

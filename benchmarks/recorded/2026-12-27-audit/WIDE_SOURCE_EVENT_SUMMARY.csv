@@ -1,0 +1,13 @@
+recording,patch,policy,scheduled,available,baseline_hits,changed_hits,new_hits
+123545,V1,conservative,15,15,1,4,3
+123545,V1,geometric,15,15,1,4,3
+123545,V2,conservative,15,15,0,0,0
+123545,V2,geometric,15,15,0,0,0
+123952,V1,conservative,6,6,0,0,0
+123952,V1,geometric,6,6,0,0,0
+123952,V2,conservative,6,6,0,0,0
+123952,V2,geometric,6,6,0,0,0
+130642,V1,conservative,42,0,0,0,0
+130642,V1,geometric,42,0,0,0,0
+130642,V2,conservative,42,0,0,0,0
+130642,V2,geometric,42,42,0,0,0
